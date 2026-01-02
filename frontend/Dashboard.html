@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h2>PG Dashboard</h2>
+
+<button onclick="loadResidents()">View Residents</button>
+<ul id="list"></ul>
+
+<script>
+function loadResidents(){
+  fetch("http://localhost:5000/residents")
+  .then(res=>res.json())
+  .then(data=>{
+    list.innerHTML="";
+    data.forEach(r=>{
+      list.innerHTML += `<li>${r.name} - Room ${r.room}</li>`;
+    });
+  });
+}
+</script>
+</body>
+</html>
